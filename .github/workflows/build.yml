@@ -1,4 +1,4 @@
-name: Build Fabric Mod
+name: Build The Immortal Mod
 
 on:
   push:
@@ -7,13 +7,19 @@ on:
 
 jobs:
   build:
-    name: Compile mod JAR
+    name: Compile uploaded The Immortal source
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source
+      - name: Check out repository
         uses: actions/checkout@v6
 
-      - name: Inspect uploaded source archive
+      - name: Set up Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Extract uploaded source project
         shell: bash
         run: |
           set -euo pipefail
@@ -21,29 +27,34 @@ jobs:
           test -f "$archive"
           mkdir -p /tmp/immortal-source
           unzip -q "$archive" -d /tmp/immortal-source
-          echo "=== Uploaded archive files ==="
-          find /tmp/immortal-source -type f | sort | head -250
-          echo "=== Gradle project files ==="
-          find /tmp/immortal-source -type f -name 'settings.gradle' -o -name 'settings.gradle.kts' -o -name 'build.gradle' -o -name 'build.gradle.kts' -o -name 'gradlew' -o -name 'fabric.mod.json'
+          project="/tmp/immortal-source/the-immortal"
+          test -f "$project/build.gradle"
+          test -f "$project/gradlew"
+          chmod +x "$project/gradlew"
+          echo "=== Project build configuration ==="
+          cat "$project/gradle/wrapper/gradle-wrapper.properties"
+          cat "$project/gradle.properties"
+          echo "=== Java source count ==="
+          find "$project/src" -type f -name '*.java' | wc -l
+          echo "=== Project metadata ==="
+          find "$project/src" -type f -name 'fabric.mod.json' -o -name 'quilt.mod.json'
 
-      - name: Set up Java 25 for Gradle / Fabric Loom
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: "25"
+      - name: Build uploaded mod
+        working-directory: /tmp/immortal-source/the-immortal
+        run: ./gradlew clean build --no-daemon --stacktrace
 
-      - name: Set up Gradle 9.9.4
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: "9.9.4"
+      - name: Collect finished JAR
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          find /tmp/immortal-source/the-immortal/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' -exec cp {} "$GITHUB_WORKSPACE/output/" \;
+          test -n "$(find "$GITHUB_WORKSPACE/output" -maxdepth 1 -type f -name '*.jar' -print -quit)"
 
-      - name: Build remapped Java 21 mod JAR
-        run: ./gradlew build --no-daemon
-
-      - name: Upload JAR artifacts
+      - name: Upload finished mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: Boss-Fabric-JAR
-          path: build/libs/*.jar
+          name: The-Immortal-Mod-JAR
+          path: output/*.jar
           if-no-files-found: error
           retention-days: 14
