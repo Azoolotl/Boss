@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "boss",
+  "version": "${version}",
+  "name": "Boss",
+  "description": "A Fabric mod for Minecraft 1.21.11.",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.azoolotl.boss.BossMod"
+    ],
+    "client": [
+      "com.azoolotl.boss.BossClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": ">=0.141.1"
+  }
+}
