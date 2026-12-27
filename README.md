@@ -1,6 +1,6 @@
 # Boss — Fabric Mod Build Project
 
-This repository is configured to compile a Fabric mod for **Minecraft 1.21.11** with **Java 21**.
+This repository is configured to compile a Fabric mod for **Minecraft 1.21.11**. The mod is compiled to **Java 21 bytecode**, which is the runtime target for Minecraft 1.21.11.
 
 ## Where to put your source code
 
@@ -18,7 +18,9 @@ If your source already has its own main initializer or package, replace the star
 
 ## Build locally
 
-Use JDK 21.
+**Important:** the current Fabric Loom build plugin requires **JDK 25 to run Gradle**. The project still compiles the mod with `--release 21`, so the resulting mod targets Java 21 and Minecraft 1.21.11.
+
+Use JDK 25 as the Gradle runtime.
 
 **Windows**
 ```powershell
@@ -38,8 +40,9 @@ Every push and pull request triggers the GitHub Actions workflow at `.github/wor
 
 ## Project versions
 
-- Minecraft: 1.21.11
-- Java: 21
+- Minecraft target: 1.21.11
+- Mod bytecode target: Java 21
+- Gradle / Fabric Loom runtime: Java 25
 - Fabric Loader: 0.20.1
 - Fabric API: 0.141.1+1.21.11
 - Yarn: 1.21.11+build.5
