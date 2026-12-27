@@ -24,7 +24,7 @@ jobs:
           echo "=== Uploaded archive files ==="
           find /tmp/immortal-source -type f | sort | head -250
           echo "=== Gradle project files ==="
-          find /tmp/immortal-source -type f \\( -name 'settings.gradle' -o -name 'settings.gradle.kts' -o -name 'build.gradle' -o -name 'build.gradle.kts' -o -name 'gradlew' -o -name 'fabric.mod.json' \\) | sort
+          find /tmp/immortal-source -type f -name 'settings.gradle' -o -name 'settings.gradle.kts' -o -name 'build.gradle' -o -name 'build.gradle.kts' -o -name 'gradlew' -o -name 'fabric.mod.json'
 
       - name: Set up Java 25 for Gradle / Fabric Loom
         uses: actions/setup-java@v5
