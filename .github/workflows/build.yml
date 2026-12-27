@@ -45,6 +45,8 @@ jobs:
         run: |
           set -euo pipefail
           project="/tmp/immortal-source/the-immortal"
+          echo "=== Original Decoys.java ==="
+          sed -n '1,150p' "$project/src/main/java/com/theimmortal/ability/Decoys.java"
           python3 - <<'PY'
           from pathlib import Path
           import re
