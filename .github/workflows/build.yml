@@ -13,6 +13,19 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v6
 
+      - name: Inspect uploaded source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="src/main/java/the-immortal (1).zip"
+          test -f "$archive"
+          mkdir -p /tmp/immortal-source
+          unzip -q "$archive" -d /tmp/immortal-source
+          echo "=== Uploaded archive files ==="
+          find /tmp/immortal-source -type f | sort | head -250
+          echo "=== Gradle project files ==="
+          find /tmp/immortal-source -type f \\( -name 'settings.gradle' -o -name 'settings.gradle.kts' -o -name 'build.gradle' -o -name 'build.gradle.kts' -o -name 'gradlew' -o -name 'fabric.mod.json' \\) | sort
+
       - name: Set up Java 25 for Gradle / Fabric Loom
         uses: actions/setup-java@v5
         with:
